@@ -1,6 +1,6 @@
 # treca-market-lp
 
-トレカ相場ログ — スニダン実売データの日次価格変動を公開する静的LP。
+トレカ相場ログ — ポケカ・トレカの日次の値動きを公開する静的LP。価格の種類の書き方は `generator/build_site.py` の `DATA_SOURCE_NOTE` が正。
 
 - 公開URL: https://kakeru321.github.io/treca-market-lp/
 - 生成: `python3 generator/build_site.py --days 30`
