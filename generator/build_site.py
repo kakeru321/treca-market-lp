@@ -46,6 +46,14 @@ CTA_BUY_URL = None   # 楽天市場 (もしも経由)
 
 PR_NOTICE = "本サイトはアフィリエイト広告（準備中を含む）を利用しています。"
 
+# データの価格の種類の書き方（定義元はここ 1 か所）。フッターが使う。
+# - 公開ページの文言は DATA_SOURCE_NOTE と下の 4 か所で決める。変えるときは
+#   docs/about.html の写しも同じ文に直す
+# - & < > " ' を入れない（フッターは esc() を通らず、置き換えた結果と生成した結果が食い違う）
+# - docs/about.html に同じ文の写しがある（静的ページで定数を読めない）。文を変えたら
+#   about.html の「価格の種類」の行と、docs の既存ページも同じ文に置き換える
+DATA_SOURCE_NOTE = "素体A=最安出品・PSA10=約定の相場（2026/12/20 までのページの素体A は約定の相場）"
+
 # アクセス解析スニペット。GoatCounter 等のアカウント作成後にタグを貼る
 # 例: '<script data-goatcounter="https://XXX.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 ANALYTICS_HTML = ""
@@ -168,11 +176,11 @@ def page(title: str, desc: str, body: str, path_depth: int = 0) -> str:
 <div class="wrap">
 <header class="site">
 <h1><a href="{root}index.html" style="color:inherit;text-decoration:none">{SITE_TITLE}</a></h1>
-<div class="tagline">スニダン実売データで毎朝更新。高騰・下落をトトの相場観つきで。</div>
+<div class="tagline">毎朝更新。高騰・下落をトトの相場観つきで。</div>
 </header>
 {body}
 <footer>
-データ出典: スニーカーダンク実売価格の日次集計（当サイト調べ）<br>
+データ: 価格の日次集計（当サイト調べ）。{DATA_SOURCE_NOTE}<br>
 <a href="{root}about.html">運営者情報</a> ・ <a href="{root}privacy.html">プライバシーポリシー</a><br>
 &copy; 2026 トレカ相場ログ
 </footer>
@@ -210,7 +218,7 @@ def build(days: int):
 <a class="follow" href="{X_URL}">毎朝の速報はXで ▶ <b>@tcg_marketP</b></a>
 <div class="archive"><h2>他の日を見る</h2><a href="../index.html">最新の相場を見る ▶</a></div>"""
         title = f"{d['date_label']}のトレカ相場｜{names[:40]}"
-        desc = f"{d['date_label']}のポケカ・トレカ価格変動TOP3。{daily_summary(d['cards'])}。スニダン実売データで毎朝更新。"
+        desc = f"{d['date_label']}のポケカ・トレカ価格変動TOP3。{daily_summary(d['cards'])}。毎朝更新。"
         (daily_dir / f"{d['date']}.html").write_text(
             page(title, desc, body, path_depth=1), encoding="utf-8")
 
@@ -227,7 +235,7 @@ def build(days: int):
 <a class="follow" href="{X_URL}">毎朝の速報はXで ▶ <b>@tcg_marketP</b></a>
 <div class="archive"><h2>過去の相場アーカイブ</h2>{archive_h}</div>"""
     desc = (f"ポケカ・トレカの高騰/下落を毎朝更新。{latest['date_label']}は"
-            f"{daily_summary(latest['cards'])}。スニダン実売データ×トトの相場観。")
+            f"{daily_summary(latest['cards'])}。トトの相場観つき。")
     (SITE_DIR / "index.html").write_text(
         page(SITE_TITLE, desc, body), encoding="utf-8")
 
